@@ -8,7 +8,7 @@ import sublime_plugin
 
 
 def tools_path():
-    return os.path.join(sublime.cache_path(), "Blood", "0.4.0")
+    return os.path.join(sublime.cache_path(), "Blood", "0.5.0")
 
 
 def plugin_loaded():
@@ -62,6 +62,8 @@ class BloodTaskCommand(sublime_plugin.WindowCommand):
                 break
             if os.path.isfile(os.path.join(here, "package.blood")):
                 cwd = here
+                if args[0] in ("build", "run"):
+                    break
             parent = os.path.dirname(here)
             if here == parent:
                 break
