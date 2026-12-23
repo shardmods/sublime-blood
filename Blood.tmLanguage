@@ -634,5 +634,7 @@
 	<array>
 		<string>blood</string>
 	</array>
+	<key>firstLineMatch</key>
+	<string>^#!.*\bblood\b</string>
 </dict>
 </plist>

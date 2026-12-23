@@ -1,6 +1,6 @@
 # Blood for Sublime Text
 
-Syntax highlighting, line comment toggling and four-space indentation for `.blood` files. Highlighting works without the compiler.
+Blood editing, line comment toggling and syntax highlighting for `.blood` files. Highlighting works without the compiler.
 
 1. Download [Blood.sublime-package](https://github.com/shardmods/sublime-blood/releases/latest/download/Blood.sublime-package).
 2. In Sublime Text, choose **Preferences → Browse Packages**. Go up one directory and open **Installed Packages**.
@@ -8,29 +8,39 @@ Syntax highlighting, line comment toggling and four-space indentation for `.bloo
 
 This package uses [Anomaly's Blood TextMate grammar](https://github.com/anomalyco/blood/tree/b9a28ff65e2aa96d4aeee3d4c0ed570508b41994/editors/textmate) converted to XML plist format with a `.blood` file association.
 
-## Native language server
+## Enable language tools
 
-Install [Blood](https://github.com/anomalyco/blood) and make sure `blood --version` works. The editor uses your local `blood lsp` over standard input and output.
+Install [LSP](https://lsp.sublimetext.io/) 2.10 or later using Package Control. Leave the package named `Blood.sublime-package`. It copies the helper files to Sublime's cache and registers both servers for `source.blood`. Enable `show_inlay_hints` in LSP settings for parameter names. The command palette also provides **Blood** commands for testing, builds, linting and version management.
 
-Install [LSP](https://lsp.sublimetext.io/) 2.10 or later using Package Control. The Blood package registers a server configuration for saved files with the `source.blood` scope.
+Install Node.js 20 or newer on the editor's PATH. No npm dependencies are needed. Open the directory containing `workspace.blood` or `package.blood`, then open a saved Blood file. Highlighting works independently of these servers.
 
-If Blood is outside Sublime Text's PATH, use **Preferences → Package Settings → LSP → Language Servers** and add this entry to your user settings, adjusting the executable path.
+- **Blood** runs the compiler's native `blood lsp` for live diagnostics, hover, definitions, document and workspace symbols, and folding.
+- **Blood Editor Tools** adds completion for identifiers, workspace declarations and standard library names, snippets, signature help, parameter hints and formatting. Try typing `std.text.jo` or formatting a function containing `let x=1`.
 
-```json
-{
-    "blood": {
-        "enabled": true,
-        "command": ["/absolute/path/to/blood", "lsp"],
-        "selector": "source.blood",
-        "schemes": ["file"]
-    }
-}
-```
+Completion and hints use a source index, not compiler type inference. The helper scans up to 2,000 Blood files, skips hidden and generated directories, and reads the compiler's bundled standard library signatures when present. Restart the servers after switching versions or completing a first-time download to refresh the index. The formatter adjusts indentation and spacing while preserving statement boundaries. Native formatting is tracked in [Blood #1166](https://github.com/anomalyco/blood/issues/1166).
 
-Open the folder containing `workspace.blood`, then open a `.blood` file and try Go to Definition on a function call. Blood 0.0.19 supports hover, definitions, document and workspace symbols, and folding ranges. It does not offer completion or find references.
+## Run and inspect code
+
+Save the project first. Use **Blood tasks…** above the file or in code actions to check, lint, build, run, benchmark, preview lint fixes, inspect dependencies, list symbols or rerun failed tests. These commands execute your project's code. Only use them in trusted projects.
+
+- Click **Run project** beside `main` to run the configured entry point.
+- Click a literal test name to run just that file and name using `--exact`. Interpolated or escaped names are skipped.
+- On a symbol, request code actions for compiler-reported callers, documentation or expanded code. Bare names are qualified with the current namespace. This lookup works best on declarations and fully qualified names. It does not resolve local aliases or perform workspace rename.
+
+The editor controls how actions and messages appear. The helper shows up to 6,000 characters per result and runs noninteractive commands with a five-minute limit.
+
+## Compiler setup
+
+Use `BLOOD_EXECUTABLE` for a custom executable. Otherwise the launcher checks PATH, common Blood installation directories and its private cache. If no compiler is found on supported Linux or macOS hosts, it runs [Blood's official installer](https://github.com/anomalyco/blood/blob/v0.0.19/tools/install/install.sh) to download a stable release into `~/.cache/blood-editors` without changing the user default.
+
+Set `BLOOD_AUTO_DOWNLOAD=0` before starting the editor to skip automatic installation, or `BLOOD_OFFLINE=1` for offline use. On other platforms install Blood manually.
+
+Use the task menu to list managed versions, install a release, pin the project or change the user default. The project pin updates the Blood manifest. Install a managed version before selecting it. The private download cache is separate from the compiler's managed versions.
 
 ## Build
 
 Run `python3 build.py` to validate the settings and property lists and create the package.
+
+Run `node --test tests/*.cjs` to test the editor helper and task selection.
 
 Community distribution under the [MIT license](LICENSE).

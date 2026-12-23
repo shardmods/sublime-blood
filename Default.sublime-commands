@@ -1,0 +1,135 @@
+[
+  {
+    "caption": "Blood: Check",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "check"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Lint",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "lint"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Build",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "build"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Release Build",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "build",
+        "--release"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Run Project",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "run"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Test All",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "test"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Test File",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "test",
+        "@file"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Retry Failed Tests",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "test",
+        "--failed"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Benchmark",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "bench"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Show Version",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "--version"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: List Toolchains",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "toolchain",
+        "list"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Install Version…",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "toolchain",
+        "install"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Pin Project Version…",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "toolchain",
+        "use"
+      ]
+    }
+  },
+  {
+    "caption": "Blood: Set Default Version…",
+    "command": "blood_task",
+    "args": {
+      "args": [
+        "toolchain",
+        "default"
+      ]
+    }
+  }
+]

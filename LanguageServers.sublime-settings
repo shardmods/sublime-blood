@@ -1,7 +1,13 @@
 {
     "blood": {
         "enabled": true,
-        "command": ["blood", "lsp"],
+        "command": ["node", "${cache_path}/Blood/0.3.0/compiler.cjs"],
+        "selector": "source.blood",
+        "schemes": ["file"]
+    },
+    "blood-tools": {
+        "enabled": true,
+        "command": ["node", "${cache_path}/Blood/0.3.0/tools.cjs"],
         "selector": "source.blood",
         "schemes": ["file"]
     }
