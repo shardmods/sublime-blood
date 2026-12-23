@@ -1,13 +1,13 @@
 {
     "blood": {
         "enabled": true,
-        "command": ["node", "${cache_path}/Blood/0.3.0/compiler.cjs"],
+        "command": ["node", "${cache_path}/Blood/0.4.0/compiler.cjs"],
         "selector": "source.blood",
         "schemes": ["file"]
     },
     "blood-tools": {
         "enabled": true,
-        "command": ["node", "${cache_path}/Blood/0.3.0/tools.cjs"],
+        "command": ["node", "${cache_path}/Blood/0.4.0/tools.cjs"],
         "selector": "source.blood",
         "schemes": ["file"]
     }
