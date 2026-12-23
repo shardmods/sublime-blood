@@ -8,7 +8,7 @@ import sublime_plugin
 
 
 def tools_path():
-    return os.path.join(sublime.cache_path(), "Blood", "0.5.0")
+    return os.path.join(sublime.cache_path(), "Blood", "0.6.0")
 
 
 def plugin_loaded():
@@ -24,7 +24,9 @@ def plugin_loaded():
         settings = sublime.load_settings("LanguageServers.sublime-settings")
         native = settings.get("blood", {})
         if native.get("command", [""])[0] == "node":
-            native["command"] = [os.getenv("BLOOD_EXECUTABLE") or "blood", "lsp"]
+            fork = os.getenv("BLOOD_SHARIFHSN_LSP", "")
+            valid = os.path.isabs(fork) and os.path.isfile(fork) and os.access(fork, os.X_OK)
+            native["command"] = [fork if valid else os.getenv("BLOOD_EXECUTABLE") or "blood", "lsp"]
             settings.set("blood", native)
 
 
