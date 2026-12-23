@@ -1,0 +1,8 @@
+{
+    "blood": {
+        "enabled": true,
+        "command": ["blood", "lsp"],
+        "selector": "source.blood",
+        "schemes": ["file"]
+    }
+}
