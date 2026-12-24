@@ -8,18 +8,20 @@ import sublime_plugin
 
 
 def tools_path():
-    return os.path.join(sublime.cache_path(), "Blood", "0.6.0")
+    return os.path.join(sublime.cache_path(), "Blood", "0.7.0")
 
 
 def plugin_loaded():
     directory = tools_path()
     os.makedirs(directory, exist_ok=True)
-    for name in ("compiler.cjs", "install.sh", "tools.cjs", "actions.cjs"):
+    for name in ("compiler.cjs", "downloads.cjs", "hints.cjs", "install.sh", "tools.cjs", "actions.cjs"):
         content = sublime.load_binary_resource("Packages/Blood/tools/" + name)
         with tempfile.NamedTemporaryFile(dir=directory, delete=False) as tmp:
             tmp.write(content)
         os.replace(tmp.name, os.path.join(directory, name))
-    if not shutil.which("node"):
+    if shutil.which("node"):
+        apply_analyzer()
+    else:
         # Keep the existing compiler integration available without Node.
         settings = sublime.load_settings("LanguageServers.sublime-settings")
         native = settings.get("blood", {})
@@ -28,6 +30,36 @@ def plugin_loaded():
             valid = os.path.isabs(fork) and os.path.isfile(fork) and os.access(fork, os.X_OK)
             native["command"] = [fork if valid else os.getenv("BLOOD_EXECUTABLE") or "blood", "lsp"]
             settings.set("blood", native)
+
+
+def apply_analyzer():
+    active = sublime.load_settings("Blood.sublime-settings").get("use_analyzer", False)
+    settings = sublime.load_settings("LanguageServers.sublime-settings")
+    for server in ("blood", "blood-tools"):
+        config = dict(settings.get(server, {}))
+        command = config.get("command", [])
+        if len(command) >= 2 and command[0] == "node" and "/Blood/" in command[1]:
+            config["command"] = [arg for arg in command if arg != "--analyzer"]
+            if active:
+                config["command"].append("--analyzer")
+            settings.set(server, config)
+
+
+class BloodToggleAnalyzerCommand(sublime_plugin.WindowCommand):
+    def run(self):
+        if not shutil.which("node"):
+            sublime.error_message("Blood Analyzer requires Node.js.")
+            return
+        settings = sublime.load_settings("Blood.sublime-settings")
+        active = not settings.get("use_analyzer", False)
+        settings.set("use_analyzer", active)
+        sublime.save_settings("Blood.sublime-settings")
+        apply_analyzer()
+        view = self.window.active_view()
+        if view:
+            for server in ("blood", "blood-tools"):
+                view.run_command("lsp_restart_server", {"config_name": server})
+        sublime.status_message("Blood Analyzer requested" if active else "Official Blood requested")
 
 
 class BloodTaskCommand(sublime_plugin.WindowCommand):

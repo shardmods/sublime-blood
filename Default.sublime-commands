@@ -1,5 +1,9 @@
 [
   {
+    "caption": "Blood: Toggle Analyzer",
+    "command": "blood_toggle_analyzer"
+  },
+  {
     "caption": "Blood: Check",
     "command": "blood_task",
     "args": {
