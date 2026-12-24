@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { fileURLToPath, pathToFileURL } = require("node:url");
 const actions = require("./actions.cjs");
-const { compiler, forkServer, status } = require("./compiler.cjs");
+const { compiler, forkServer, serverEnv, status } = require("./compiler.cjs");
 const docs = new Map(),
   index = new Map();
 const keywords =
@@ -626,6 +626,7 @@ function forkCapabilities() {
   });
   const result = require("node:child_process").spawnSync(bin, ["lsp"], {
     input: frames.join(""),
+    env: serverEnv(bin),
     timeout: 5000,
     maxBuffer: 1024 * 1024,
     windowsHide: true,

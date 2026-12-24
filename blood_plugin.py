@@ -8,7 +8,7 @@ import sublime_plugin
 
 
 def tools_path():
-    return os.path.join(sublime.cache_path(), "Blood", "0.7.0")
+    return os.path.join(sublime.cache_path(), "Blood", "0.7.1")
 
 
 def plugin_loaded():
